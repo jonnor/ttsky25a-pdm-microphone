@@ -12,6 +12,30 @@ Each image must be less than 512 kb in size, and the combined size of all images
 The PDM peripheral outputs a bit clock signal for a PDM microphone,
 and decodes the returned density signal into Pulse Code Modulation (PCM) words.
 
+Communication with the peripheral happens over SPI.
+
+## Pinout
+
+The output pins are used for PDM clock.
+All pins are driven by the clock signal (when `ENABLE` is set).
+
+The input pins are used for PDM data.
+It can be configured using the `SELECT` register.
+
+The bidirection IO is used for host communication (SPI and interrupt).
+```
+TinyTapeout         RP2350        Function
+
+uio[0]              GPIO25 IN       user_interrupt PCM ready
+uio[1]              GPIO26 IN       data_ready (TinyQV)
+uio[2]              GPIO27 X        UNUSED
+uio[3]              GPIO28 IN       spi_miso
+uio[4]              GPIO29 OUT      spi_cs_n
+uio[5]              GPIO30 OUT      spi_clk
+uio[6]              GPIO31 OUT      spi_mosi
+uio[7]              GPIO32 X        UNUSED
+```
+
 ## Register map
 
 | Address | Name    | Access | Description                                                         |
